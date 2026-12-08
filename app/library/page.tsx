@@ -2,6 +2,7 @@
 
 import { useAppSelector } from "@/redux/typedHooks";
 import { selectSavedBooks } from "@/redux/librarySlice";
+import Link from "next/link";
 
 
 export default function library() {
@@ -25,11 +26,14 @@ export default function library() {
                 </div>
               </div>) : (<div className= "saved__books--list">
                 {savedBooks.map((book) => (
-                  <div key={book.id} className="saved__book--card">
+                  <Link href={`book/${book?.id || "no-id"}`} key={book.id}>
+                  <div  className="saved__book--card">
                     <img src={book.imageLink} alt={book.title} />
                     <div>{book.title}</div>
                     <div>{book.author}</div>
                   </div>
+                  </Link>
+                  
                 ))}
               </div>)}
               
